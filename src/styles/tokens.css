@@ -58,4 +58,21 @@
   /* Responsive Gutter */
   --gutter: clamp(28px, 5.5vw, 100px);
   --gutter-y: clamp(36px, 7vh, 88px);
+
+  /* Semantic Status Colors (WCAG AA compliant on Deep Navy) */
+  --status-doc-fg: #4ADE80;
+  --status-doc-bg: rgba(21, 128, 61, 0.22);
+  --status-doc-border: rgba(74, 222, 128, 0.4);
+
+  --status-part-fg: #FBBF24;
+  --status-part-bg: rgba(161, 98, 7, 0.24);
+  --status-part-border: rgba(251, 191, 36, 0.42);
+
+  --status-none-fg: #CBD5E1;
+  --status-none-bg: rgba(100, 116, 139, 0.22);
+  --status-none-border: rgba(148, 163, 184, 0.35);
+
+  --status-target-fg: #38BDF8;
+  --status-target-bg: rgba(37, 99, 166, 0.26);
+  --status-target-border: rgba(56, 189, 248, 0.45);
 }
