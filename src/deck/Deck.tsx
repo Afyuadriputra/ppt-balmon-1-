@@ -202,9 +202,11 @@ export default function Deck({ children }: { children: ReactNode }) {
         t &&
         (t.tagName === 'TEXTAREA' ||
           t.tagName === 'INPUT' ||
+          t.tagName === 'SELECT' ||
           t.isContentEditable)
       )
         return;
+      if (document.querySelector('[aria-modal="true"]')) return;
       switch (e.key) {
         case 'ArrowRight':
         case 'ArrowDown':
@@ -277,8 +279,10 @@ export default function Deck({ children }: { children: ReactNode }) {
   // URL hash sync (initial slide comes from the hash via useState above)
   useEffect(() => {
     const want = String(slide + 1);
-    if (window.location.hash.slice(1) !== want)
-      history.replaceState(null, '', '#' + want);
+    if (window.location.hash.slice(1) !== want) {
+      if (!window.location.hash) history.replaceState(null, '', '#' + want);
+      else history.pushState(null, '', '#' + want);
+    }
   }, [slide]);
   useEffect(() => {
     const onHash = () => {
@@ -286,7 +290,11 @@ export default function Deck({ children }: { children: ReactNode }) {
       if (h >= 1 && h <= total && h - 1 !== slide) go(h - 1);
     };
     window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    window.addEventListener('popstate', onHash);
+    return () => {
+      window.removeEventListener('hashchange', onHash);
+      window.removeEventListener('popstate', onHash);
+    };
   }, [slide, total, go]);
 
   // cross-tab sync (audience ⇄ presenter), via BroadcastChannel
