@@ -1,7 +1,8 @@
 import Slide from '../deck/Slide';
 import Reveal from '../deck/Reveal';
 import ResponsiveProductShowcase from '../components/ResponsiveProductShowcase';
-import { IconTower } from '../components/Icons';
+import PrakomActivityTags from '../components/prakom/PrakomActivityTags';
+import { IconGlobe } from '../components/Icons';
 
 interface SlideProps {
   nav?: string;
@@ -9,8 +10,8 @@ interface SlideProps {
 }
 
 export default function Slide03Website({
-  nav = 'Portal Website',
-  notes = 'Pilar kedua adalah portal resmi Balmon Pekanbaru yang dapat diakses langsung pada demo Vercel. Menggunakan arsitektur SvelteKit 2 dan Svelte 5 Runes dengan Tailwind CSS v4. Tampilan desktop dan mobile yang Anda lihat adalah hasil tangkapan layar langsung dari website yang berfungsi. Fitur kunci meliputi arsitektur Repository Provider Pattern yang memisahkan tampilan dari data, mengelola 22 berkas canonical JSON dalam 8 domain, serta siap beralih ke REST API tanpa mengubah kode antarmuka.',
+  nav = 'Portal Publik',
+  notes = 'Proyek B adalah portal website publik Balmon Pekanbaru berbasis SvelteKit 2.63.0, Svelte 5.56.1, dan Tailwind CSS 4.3.0. Tampilan desktop dan mobile pada slide ini adalah tangkapan layar aktual dari demo yang telah berjalan. Portal ini mencakup 11 rute publik berdasarkan inventaris laporan, 8 domain bisnis, 22 berkas canonical JSON, serta komponen peta Riau D3-Geo.',
 }: SlideProps) {
   return (
     <Slide full nav={nav} notes={notes}>
@@ -21,42 +22,43 @@ export default function Slide03Website({
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
-          position: 'relative',
-          zIndex: 2,
+          gap: 10,
         }}
       >
-        {/* Section Header */}
-        <div style={{ marginBottom: 12 }}>
-          <Reveal>
-            <div
-              className="kicker"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                color: 'var(--primary)',
-              }}
-            >
-              <IconTower style={{ width: 14, height: 14 }} />
-              PILAR 2 · PENGEMBANGAN WEBSITE PUBLIK
-            </div>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <h2
-              className="headline"
-              style={{ fontSize: 'clamp(24px, 3.6vw, 44px)', margin: '4px 0 6px' }}
-            >
-              Portal Web Resmi <span className="accent-text">Balmon Pekanbaru</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.14}>
-            <p className="lead" style={{ fontSize: 'clamp(13px, 1.3vw, 16px)', color: 'var(--fg-muted)', margin: 0 }}>
-              Tangkapan layar asli dari aplikasi web langsung (Vercel) pada viewport Desktop (1440×900) dan Mobile (390×844).
-            </p>
-          </Reveal>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 10 }}>
+          <div>
+            <Reveal>
+              <div
+                className="kicker"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  color: 'var(--primary)',
+                }}
+              >
+                <IconGlobe style={{ width: 14, height: 14 }} />
+                PROYEK B · PORTAL WEBSITE PUBLIK BALMON (EV-FE-01)
+              </div>
+            </Reveal>
+            <Reveal delay={0.06}>
+              <h2
+                className="headline"
+                style={{ fontSize: 'clamp(22px, 3.2vw, 38px)', margin: '4px 0 4px' }}
+              >
+                Portal Informasi &amp; Layanan <span className="accent-text">Responsif</span>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="lead" style={{ fontSize: 'clamp(12.5px, 1.25vw, 15px)', color: 'var(--fg-muted)', margin: 0 }}>
+                11 rute publik, 7 seksi beranda, 8 domain data, dan visualisasi peta Riau D3-Geo (status demo — belum diklaim sebagai portal produksi resmi instansi).
+              </p>
+            </Reveal>
+          </div>
+
+          <PrakomActivityTags activityIds={[45, 46, 57]} />
         </div>
 
-        {/* Interactive Responsive Product Showcase */}
         <ResponsiveProductShowcase />
       </div>
     </Slide>
